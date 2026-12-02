@@ -3,6 +3,20 @@ FAIR organelle segmentation pipeline
 
 Based on [empanada-napari](https://github.com/volume-em/empanada-napari) napari plugin, export with FAIR RO-Crate packaging
 
+## Features
+
+- **One-click FAIR packaging** of an empanada-napari segmentation, from a *Package output* menu action in napari.
+- **Standardised output:** the image and its segmentation labels in one OME-Zarr store, with the class of every
+  label value (e.g. mito).
+- **Metadata kept with the data:** the vendor acquisition metadata is converted to a common, instrument-independent
+  imaging model and stored inside the OME-Zarr.
+- **Provenance:** RO-Crates record the input image, the instrument, the software and its version, the number of
+  objects in each class, and the outputs.
+- **Reproducibility:** the run is captured as a Bilayers workflow config, along with the exact parameter values of
+  every widget.
+- **Browser-accessible container:** napari with empanada runs headless in Docker and opens in a web browser, and the
+  container version is recorded in each run's metadata.
+
 ## Installation
 
 Requires Python 3.12 or later. All dependencies are defined in `pyproject.toml`; the `napari` extra adds napari,
