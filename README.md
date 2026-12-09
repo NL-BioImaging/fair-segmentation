@@ -17,6 +17,14 @@ Based on [empanada-napari](https://github.com/volume-em/empanada-napari) napari 
 - **Browser-accessible container:** napari with empanada runs headless in Docker and opens in a web browser, and the
   container version is recorded in each run's metadata.
 
+## Data flow
+
+![Data flow from the source image, through napari-meta-tiff, empanada-napari and imaging-metadata-converter, to the
+RO-Crate written with fair-metadata-integration](docs/images/data_flow.png)
+
+The diagram's source is in [docs/data_flow.md](docs/data_flow.md); a more detailed version is in
+[docs/data_flow_detailed.md](docs/data_flow_detailed.md).
+
 ## Installation
 
 Requires Python 3.12 or later. All dependencies are defined in `pyproject.toml`; the `napari` extra adds napari,
