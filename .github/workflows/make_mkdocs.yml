@@ -3,6 +3,8 @@ name: Make mkdocs
 on:
   release:
     types: [published]
+  # to rebuild the docs without a release, from the Actions tab
+  workflow_dispatch:
 
 # GitHub Pages publishes the gh-pages branch, which mkdocs gh-deploy pushes to
 permissions:
