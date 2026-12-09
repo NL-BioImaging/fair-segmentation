@@ -4,10 +4,9 @@ on:
   release:
     types: [published]
 
+# GitHub Pages publishes the gh-pages branch, which mkdocs gh-deploy pushes to
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   build_mkdocs:
@@ -15,14 +14,14 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: 3.12
       - run: pip install -r docs/requirements.txt
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Render the mermaid diagrams to images with a pinned mermaid-cli, so the
@@ -44,23 +43,3 @@ jobs:
           done
       - run: mkdocs gh-deploy --config-file mkdocs.yml --force
 
-  deploy_mkdocs:
-    needs: build_mkdocs
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
