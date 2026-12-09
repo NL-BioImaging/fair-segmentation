@@ -22,8 +22,14 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+# Font Awesome, for the fa: icons in the mermaid diagrams
+extra_css:
+  - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css
+
 nav:
   - index.md
+  - data_flow.md
+  - data_flow_detailed.md
 
 theme:
   name: material
