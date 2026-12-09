@@ -22,6 +22,23 @@ jobs:
         with:
           python-version: 3.12
       - run: pip install -r docs/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Render the mermaid diagrams to images with a pinned mermaid-cli, so the
+      # site shows the same layout whatever mermaid a browser would bring; the
+      # markdown in the repo keeps the mermaid source.
+      - name: Render mermaid diagrams
+        env:
+          MERMAID_CLI: "@mermaid-js/mermaid-cli@12.2.0"
+          DIAGRAM_PAGES: docs/data_flow.md docs/data_flow_detailed.md
+        run: |
+          # Chromium cannot start in its sandbox on the Ubuntu runners
+          echo '{"args": ["--no-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
+          for page in $DIAGRAM_PAGES; do
+            npx -y -p "$MERMAID_CLI" mmdc -p "$RUNNER_TEMP/puppeteer.json" \
+              -s 2 -b white -e png -i "$page" -o "$page"
+          done
       - run: mkdocs gh-deploy --config-file mkdocs.yml --force
 
   deploy_mkdocs:
