@@ -25,30 +25,30 @@ flowchart LR
     FMI["<i class='fa fa-boxes-packing fa-2x'></i><br/>fair-metadata-integration"]
     IMC2["<i class='fa fa-right-left fa-2x'></i><br/>imaging-metadata-converter"]
 
-    subgraph OUTG["Run RO-Crate"]
+    subgraph OUTG["<br/><div style='text-align:center'><i class='fa fa-box-archive fa-2x'></i><br/>Run RO-Crate</div>"]
         direction TB
         ZARR[("<i class='fa fa-database fa-2x'></i><br/>OME-Zarr<br/>+ RO-Crate")]
         RUN["<i class='fa fa-file-lines fa-2x'></i><br/>workflow config,<br/>run parameters"]
     end
 
     WID -- "parameters" --> MODEL
-    WID -- "run parameters" --> FMI
-    FMI -- "run parameters" --> RUN
+    WID -- "run<br/>parameters" --> FMI
+    FMI --> RUN
     SRC -- "pixels" --> READER
-    READER -- "pixels" --> LAYER
+    READER --> LAYER
     LAYER -- "image" --> MODEL
     MODEL -- "labels" --> POST
     POST -- "measurements" --> FMI
-    FMI -- "measurements" --> ZARR
-    POST -- "labels + classes" --> OMEZ
+    FMI --> ZARR
+    POST -- "labels +<br/>classes" --> OMEZ
     LAYER -- "image" --> OMEZ
-    OMEZ -- "image + labels" --> ZARR
-    SRC -- "vendor metadata" --> IMC1
-    IMC1 -- "pixel size, position" --> LAYER
-    READER -- "vendor metadata" --> LAYER
-    LAYER -- "vendor metadata" --> IMC2
-    IMC2 -- "common metadata" --> FMI
-    FMI -- "acquisition metadata" --> ZARR
+    OMEZ -- "image +<br/>labels" --> ZARR
+    SRC -- "vendor<br/>metadata" --> IMC1
+    IMC1 -- "pixel size,<br/>position" --> LAYER
+    READER --> LAYER
+    LAYER -- "vendor<br/>metadata" --> IMC2
+    IMC2 -- "common<br/>metadata" --> FMI
+    FMI --> ZARR
 
     %% image: blue; labels: violet, the mix of labels + classes (magenta)
     %% and object counts (cyan) it splits into; metadata: orange;
@@ -64,6 +64,8 @@ flowchart LR
     %% apply, so either would crop it: the icons sit on a line of their own,
     %% and the bold box titles are markdown strings, which are sized as bold
     %% The icons are written as HTML, not fa:, to give them Font Awesome's fa-2x size
+    %% The Run RO-Crate title starts with a line break, without which its icon sits on the
+    %% box's border, and is centred in a div: a box title is otherwise aligned left
     %% component colours follow each project's logo:
     %% napari purple, empanada gold, NL-BioImaging green
     classDef data fill:#eceff1,stroke:#90a4ae,color:#263238
