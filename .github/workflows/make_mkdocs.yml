@@ -35,10 +35,12 @@ jobs:
         run: |
           # Chromium cannot start in its sandbox on the Ubuntu runners
           echo '{"args": ["--no-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
-          # --size 1920: HD, the longer side of each image 1920 px
+          # draw at the diagram's own size, not shrunk to the 800 px page, and
+          # at twice that, so the images stay sharp when zoomed in
+          echo '{"flowchart": {"useMaxWidth": false}}' > "$RUNNER_TEMP/mermaid.json"
           for page in $DIAGRAM_PAGES; do
             npx -y -p "$MERMAID_CLI" mmdc -p "$RUNNER_TEMP/puppeteer.json" \
-              --size 1920 -b white -e png -i "$page" -o "$page"
+              -c "$RUNNER_TEMP/mermaid.json" -s 2 -b white -e png -i "$page" -o "$page"
           done
       - run: mkdocs gh-deploy --config-file mkdocs.yml --force
 
