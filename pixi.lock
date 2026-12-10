@@ -534,7 +534,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/e0/bf/52f25716bbe93745595800f36fb17b73711f14da59ed0bb2eba141bc9f0f/multidict-6.7.1-cp314-cp314-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/0b/0b/05dc3bb3a8bd3f588ee0bf0f4f766cc8fcfc4624b97bff46578d1494bf03/napari-0.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/01/72/2067f28fd0ae87978f3b61e8ec30c1d085bbed03f64eb58e43949d526b3a/napari_console-0.1.4-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/77/21/4739200df428bbc59f0b0255b68022f3d4ac00ad028d1442c5e6a813f568/napari_meta_tiff-0.2.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/36/cef55b774598f4ed4f41b95e0aa1140dc3c3b17b61ad3b72c1a84fdfcaec/napari_meta_tiff-0.2.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/14/f2/a61091765f206430e336ca18675a97a1402b0bfc6d98a139a946380c9d0b/napari_metadata-0.4.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/06/bc/2509813cddd0e02736121e21bef54deeec7f0f89af2c6096d753ee1feb09/napari_plugin_engine-0.2.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/64/26/8252279412e915d0161c7f826e0378cfd77b50ed634bf04288d822146850/napari_plugin_manager-0.1.11-py3-none-any.whl
@@ -1211,7 +1211,7 @@ packages:
 - pypi: ./
   name: fair-segmentation
   version: 0.1.0
-  sha256: f8e7733cfcbfa32916b3c2d673c115e2308a218ab678d0eb82d3aef2f54c21e7
+  sha256: 88d269f85994511e3d4a63a98dd5e59896cf86c67f2991d394ab0e2a75416702
   requires_dist:
   - numpy>=1.26.4
   - matplotlib
@@ -1224,7 +1224,7 @@ packages:
   - fair-metadata-integration>=0.13.0
   - napari[all]>=0.6.0 ; extra == 'napari'
   - empanada-napari @ git+https://github.com/ccp-volume-em/empanada-napari.git ; extra == 'napari'
-  - napari-meta-tiff>=0.2.2 ; extra == 'napari'
+  - napari-meta-tiff>=0.2.3 ; extra == 'napari'
   - pytest ; extra == 'dev'
   - pyyaml ; extra == 'dev'
   - ome-zarr-models>=1.7 ; extra == 'dev'
@@ -2653,10 +2653,10 @@ packages:
   - napari-console[pyqt] ; extra == 'qt'
   - napari[pyqt] ; extra == 'testing'
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/77/21/4739200df428bbc59f0b0255b68022f3d4ac00ad028d1442c5e6a813f568/napari_meta_tiff-0.2.2-py3-none-any.whl
+- pypi: https://files.pythonhosted.org/packages/3e/36/cef55b774598f4ed4f41b95e0aa1140dc3c3b17b61ad3b72c1a84fdfcaec/napari_meta_tiff-0.2.3-py3-none-any.whl
   name: napari-meta-tiff
-  version: 0.2.2
-  sha256: c89d5af0456f3b50573399cea8dfa0801e32bee6d0c56bcaa7c78078302b8824
+  version: 0.2.3
+  sha256: 8a6b6ddb67040f8d3ca5107026a409036bdfddb53be4906ef1f319f6eddccde4
   requires_dist:
   - numpy
   - tifffile

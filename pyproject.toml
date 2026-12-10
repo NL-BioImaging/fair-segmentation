@@ -23,7 +23,7 @@ dependencies = [
 napari = [
     "napari[all]>=0.6.0",
     "empanada-napari @ git+https://github.com/ccp-volume-em/empanada-napari.git",
-    "napari-meta-tiff>=0.2.2",
+    "napari-meta-tiff>=0.2.3",
 ]
 dev = [
     "pytest",
