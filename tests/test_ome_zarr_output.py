@@ -152,6 +152,10 @@ class TestWriteOmeZarr:
         assert 'imaging-metadata-converter' in schema['@id']
         assert 'Profile' in schema['@type']
 
+    def test_crate_in_the_store_has_a_preview(self, store):
+        page = (Path(store) / 'ro-crate-preview.html').read_text(encoding='utf-8')
+        assert 'acquisition-metadata.yaml' in page
+
     def test_crate_states_where_the_store_came_from(self, tmp_path, image):
         source = tmp_path / 'segmented.tif'
         source.write_bytes(b'II*\x00')

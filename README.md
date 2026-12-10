@@ -91,6 +91,7 @@ output/
 ├── <image>.ome.zarr/              the image and its segmentation (OME-Zarr 0.5)
 │   ├── acquisition-metadata.yaml  the acquisition metadata, on the imaging metadata model
 │   ├── ro-crate-metadata.json     the store's own RO-Crate
+│   ├── ro-crate-preview.html      a human-readable view of it, with a summary of the store
 │   └── labels/<label name>/       a label image per segmentation, with the class of every label value
 ├── <layer>_measurements.csv       the measurements, when exported by Measure Labels
 ├── config.yaml                    the run as a Bilayers workflow
