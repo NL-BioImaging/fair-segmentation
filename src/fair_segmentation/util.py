@@ -240,3 +240,38 @@ def print_hbytes(nbytes):
     else:
         e = f'e{exp * 3}'
     return f'{nbytes:.1f}{e}B'
+
+
+# the names of widget values that are a folder a widget writes to, e.g. save_dir, save_directory, export_path
+OUTPUT_FOLDER_NAME = re.compile(r'(save|export|output|out)_?(dir|directory|folder|path)', re.IGNORECASE)
+
+
+def output_folders(widget_params):
+    """The folders the widgets write to, from the values *widget_params* set on them (by widget): each value
+    whose name is that of an output folder, once, in the order found."""
+    folders = []
+    for params in widget_params.values():
+        for name, value in params.items():
+            if OUTPUT_FOLDER_NAME.fullmatch(name) and value and str(value) not in folders:
+                folders.append(str(value))
+    return folders
+
+
+def folder_outputs(folders, crate_folder, exclude=()):
+    """The outputs in the widgets' output *folders*: each existing folder as a whole, except the crate's own folder
+    *crate_folder*, of which everything in it is, except the paths in *exclude* (e.g. the crate's own files). A
+    folder holding the crate's folder (e.g. a widget's default, the working folder) is not an output."""
+    crate_folder = os.path.abspath(crate_folder)
+    excluded = {os.path.abspath(path) for path in exclude}
+    outputs = []
+    for folder in folders:
+        folder = os.path.abspath(folder)
+        if folder != crate_folder:
+            holds_crate = os.path.commonpath([folder, crate_folder]) == folder
+            paths = [folder] if os.path.isdir(folder) and not holds_crate else []
+        elif os.path.isdir(folder):
+            paths = [os.path.join(folder, name) for name in sorted(os.listdir(folder))]
+        else:
+            paths = []
+        outputs += [path for path in paths if path not in excluded and path not in outputs]
+    return outputs

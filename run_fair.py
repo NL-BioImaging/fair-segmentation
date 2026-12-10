@@ -1,4 +1,4 @@
-from fair_metadata_integration import (WORKFLOW_CONFIG_NAME, bilayers_format, create_ro_crate,
+from fair_metadata_integration import (PARAMETERS_FILE_NAME, WORKFLOW_CONFIG_NAME, bilayers_format, create_ro_crate,
                                        write_bilayers_config, write_parameters)
 from imaging_metadata_converter import convert_metadata
 from magicgui.widgets import TextEdit, LineEdit, FileEdit, ComboBox, CheckBox, SpinBox, FloatSpinBox
@@ -9,7 +9,7 @@ import re
 import sys
 
 from fair_segmentation.ome_zarr_output import class_info_from_params, write_ome_zarr
-from fair_segmentation.util import get_filetitle, validate_filename
+from fair_segmentation.util import folder_outputs, get_filetitle, output_folders, validate_filename
 from fair_segmentation.workflow_config import bilayers_config, run_values, segmentation_software, software
 
 READER_PLUGIN = 'napari-meta-tiff'
@@ -17,6 +17,9 @@ DEFAULT_OUTPUT_DIR = 'output'
 # the layers the 2D widget adds its result to, when not 'Output to layer'
 SLICE_RESULT_LAYER = 'empanada_seg_2d'
 BATCH_RESULT_SUFFIX = '_batch_segs'
+# the crate's own files, which are not outputs of the run
+CRATE_FILES = ('ro-crate-metadata.json', 'ro-crate-preview.html', 'ro-crate-preview_files', 'README.md',
+               WORKFLOW_CONFIG_NAME, PARAMETERS_FILE_NAME)
 
 
 def fair_output_function():
@@ -27,13 +30,15 @@ def fair_output_function():
 
     print('All parameters:', widget_params)
 
-    output_dir = find_output_dir()
+    # the folders the widgets write to: the crate is written to one of them
+    folders = output_folders(widget_params)
+    output_dir = find_output_dir(widget_params, folders)
     print('output dir:', output_dir)
 
     inference_params = {}
     widget_key, widget = find_widget(viewer.window.dock_widgets, ['2D Inference', '3D Inference'])
     if widget:
-        inference_params = extract_params(widget)
+        inference_params = widget_params[widget_key]
 
     image_layer = inference_params.get('image_layer')
     if image_layer is None:
@@ -83,6 +88,10 @@ def fair_output_function():
     # are the run's data, not values
     parameters_path = write_parameters(output_dir, run_values(widget_params))
     output_paths = [os.path.join(store_path, 'labels', validate_filename(layer.name)) for layer in label_layers]
+    # the widgets' output folders: what is in the crate's folder (e.g. the measurements), and every other folder
+    # as a whole, which the crate references
+    output_paths += folder_outputs(folders, output_dir,
+                                   exclude=[store_path] + [os.path.join(output_dir, name) for name in CRATE_FILES])
     create_ro_crate(output_dir, config_path, [input_path], output_paths=output_paths,
                     parameters=parameters_path,
                     run_name=f'{widget_key} of {os.path.basename(input_path)}',
@@ -93,14 +102,14 @@ def fair_output_function():
     return params
 
 
-def find_output_dir():
-    """Return the folder to write to, which the user set on the measure widget."""
-    _, widget = find_widget(viewer.window.dock_widgets, ['Measure Labels'])
-    if widget:
-        save_dir = extract_params(widget).get('save_dir')
-        if save_dir:
-            return str(save_dir)
-    return DEFAULT_OUTPUT_DIR
+def find_output_dir(widget_params, folders):
+    """Return the folder to write to: the one the user set on the measure widget, else the first of the widgets'
+    output *folders*, else the default."""
+    _, measure_params = find_widget(widget_params, ['Measure Labels'])
+    save_dir = (measure_params or {}).get('save_dir')
+    if save_dir:
+        return str(save_dir)
+    return folders[0] if folders else DEFAULT_OUTPUT_DIR
 
 
 def find_label_layers(inference_params):
