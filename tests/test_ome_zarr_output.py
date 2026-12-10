@@ -169,7 +169,9 @@ class TestWriteOmeZarr:
         graph = json.loads((Path(store) / 'ro-crate-metadata.json').read_text())['@graph']
         entities = {entity['@id']: entity for entity in graph}
         root = entities['./']
-        assert as_list(root['isBasedOn']) == [{'@id': source.resolve().as_uri()}]
+        # the source is outside the store: a local id, with where it is relative to the store
+        assert as_list(root['isBasedOn']) == [{'@id': '#segmented.tif'}]
+        assert entities['#segmented.tif']['localPath'] == '../segmented.tif'
         assert entities['#acquisition']['instrument']['@id'].startswith('#instrument-acme')
         assert entities['#derivation']['instrument'] == {'@id': software['url']}
         counts = {entities[ref['@id']]['name']: entities[ref['@id']]['value']
