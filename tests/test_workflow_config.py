@@ -152,7 +152,9 @@ class TestRoCrate:
         root = next(entity for entity in graph if entity['@id'] == './')
         assert root['mainEntity'] == {'@id': 'config.yaml'}
         ids = {entity['@id'] for entity in graph}
-        assert {'run.ome.zarr/', input_image.resolve().as_uri()} <= ids
+        assert {'run.ome.zarr/', '#run.tif'} <= ids
+        source = next(entity for entity in graph if entity['@id'] == '#run.tif')
+        assert source['localPath'] == '../data/run.tif'
         assert not (output_dir / 'run.tif').exists()
         run = next(entity for entity in graph if entity['@id'] == '#run')
         assert run['name'] == '3D inference of run.tif'

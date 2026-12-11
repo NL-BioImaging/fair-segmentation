@@ -115,7 +115,7 @@ def write_acquisition_crate(store_path, acquisition_metadata=None, ome_version=N
         metadatas.append(metadata)
     create_zarr_ro_crate(store_path, metadata_paths, metadata_conforms_to=model_schema(),
                          description='OME-Zarr image and its segmentation, written by fair-segmentation',
-                         ome_version=ome_version, gen_preview=False,
+                         ome_version=ome_version,
                          source_paths=[path for path in source_paths if path],
                          acquisition_metadata=metadatas, derivation=derivation,
                          measurements=measurements)

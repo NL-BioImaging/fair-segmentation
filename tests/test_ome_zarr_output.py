@@ -152,6 +152,10 @@ class TestWriteOmeZarr:
         assert 'imaging-metadata-converter' in schema['@id']
         assert 'Profile' in schema['@type']
 
+    def test_crate_in_the_store_has_a_preview(self, store):
+        page = (Path(store) / 'ro-crate-preview.html').read_text(encoding='utf-8')
+        assert 'acquisition-metadata.yaml' in page
+
     def test_crate_states_where_the_store_came_from(self, tmp_path, image):
         source = tmp_path / 'segmented.tif'
         source.write_bytes(b'II*\x00')
@@ -165,7 +169,9 @@ class TestWriteOmeZarr:
         graph = json.loads((Path(store) / 'ro-crate-metadata.json').read_text())['@graph']
         entities = {entity['@id']: entity for entity in graph}
         root = entities['./']
-        assert as_list(root['isBasedOn']) == [{'@id': source.resolve().as_uri()}]
+        # the source is outside the store: a local id, with where it is relative to the store
+        assert as_list(root['isBasedOn']) == [{'@id': '#segmented.tif'}]
+        assert entities['#segmented.tif']['localPath'] == '../segmented.tif'
         assert entities['#acquisition']['instrument']['@id'].startswith('#instrument-acme')
         assert entities['#derivation']['instrument'] == {'@id': software['url']}
         counts = {entities[ref['@id']]['name']: entities[ref['@id']]['value']

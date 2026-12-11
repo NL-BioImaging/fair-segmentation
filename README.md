@@ -76,7 +76,10 @@ python run_fair.py
 ```
 
 Segment the image with the empanada-napari inference widget, then choose *Plugins > Package output*. The output is
-written to the folder set as `save_dir` on the *Measure Labels* widget, or to `output/` otherwise.
+written to the folder set as `save_dir` on the *Measure Labels* widget, else to the first folder set on another widget
+to write to (a value named like `save_dir`, `save_directory`, `export_path` or `output_dir`), or to `output/`
+otherwise. Those folders are outputs of the run too: what is in the output folder (e.g. *Measure Labels*' measurements CSV)
+is part of the crate, and any other folder is referenced by the crate as a whole.
 
 ### Output
 
@@ -88,7 +91,9 @@ output/
 ├── <image>.ome.zarr/              the image and its segmentation (OME-Zarr 0.5)
 │   ├── acquisition-metadata.yaml  the acquisition metadata, on the imaging metadata model
 │   ├── ro-crate-metadata.json     the store's own RO-Crate
+│   ├── ro-crate-preview.html      a human-readable view of it, with a summary of the store
 │   └── labels/<label name>/       a label image per segmentation, with the class of every label value
+├── <layer>_measurements.csv       the measurements, when exported by Measure Labels
 ├── config.yaml                    the run as a Bilayers workflow
 ├── parameters.yaml                the values the run gave each widget
 ├── ro-crate-metadata.json         the run's Workflow Run Crate

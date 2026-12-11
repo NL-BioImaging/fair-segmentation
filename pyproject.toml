@@ -15,15 +15,15 @@ dependencies = [
     "zarr>=3",
     "tifffile",
     "scikit-image",
-    "imaging-metadata-converter[model]>=2.1.2",
-    "fair-metadata-integration>=0.12.0",
+    "imaging-metadata-converter[model]>=2.1.4",
+    "fair-metadata-integration>=0.13.0",
 ]
 
 [project.optional-dependencies]
 napari = [
     "napari[all]>=0.6.0",
     "empanada-napari @ git+https://github.com/ccp-volume-em/empanada-napari.git",
-    "napari-meta-tiff>=0.2.0",
+    "napari-meta-tiff>=0.2.3",
 ]
 dev = [
     "pytest",
