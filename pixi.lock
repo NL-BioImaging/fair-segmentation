@@ -62,7 +62,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/84/d0/205d54408c08b13550c733c4b85429e7ead111c7f0014309637425520a9a/deprecated-1.3.1-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0c/d5/c5db1ea3394c6e1732fb3286b3bd878b59507a8f77d32a2cebda7d7b7cd4/donfig-0.8.1.post1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c1/ea/53f2148663b321f21b5a606bd5f191517cf40b7072c0497d3c92c4a13b1e/executing-2.2.1-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/df/54/ece5a26fd0e348b742917ef7041a64aea0d020ced4db824446e89b5733ca/fair_metadata_integration-0.13.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/2e/f5/6ee08362239d7c8432ce83c2aab271e39a124a8aa636a76053dcf13f48e4/fair_metadata_integration-0.14.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/49/82/2755c7c982086f00d4dab85bc120ec35045a9fc2191893a6ce79afe94443/fastjsonschema-2.22.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c3/d4/98078064ccc76b45cb0f6c002452011e93c4bd26f6850344f0951cc1fe89/fonttools-4.63.0-cp314-cp314-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/cf/58/8acf1b3e91c58313ce5cb67df61001fc9dcd21be4fadb76c1a2d540e09ed/fqdn-1.5.1-py3-none-any.whl
@@ -254,7 +254,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/84/d0/205d54408c08b13550c733c4b85429e7ead111c7f0014309637425520a9a/deprecated-1.3.1-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0c/d5/c5db1ea3394c6e1732fb3286b3bd878b59507a8f77d32a2cebda7d7b7cd4/donfig-0.8.1.post1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c1/ea/53f2148663b321f21b5a606bd5f191517cf40b7072c0497d3c92c4a13b1e/executing-2.2.1-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/df/54/ece5a26fd0e348b742917ef7041a64aea0d020ced4db824446e89b5733ca/fair_metadata_integration-0.13.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/2e/f5/6ee08362239d7c8432ce83c2aab271e39a124a8aa636a76053dcf13f48e4/fair_metadata_integration-0.14.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/49/82/2755c7c982086f00d4dab85bc120ec35045a9fc2191893a6ce79afe94443/fastjsonschema-2.22.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/9f/56/13ab06b4f93ca7cac71078fbe37fcea175d3216f31f85c3168a6bbd0bb9a/flake8-7.3.0-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c3/d4/98078064ccc76b45cb0f6c002452011e93c4bd26f6850344f0951cc1fe89/fonttools-4.63.0-cp314-cp314-win_amd64.whl
@@ -463,7 +463,7 @@ environments:
       - pypi: git+https://github.com/ccp-volume-em/empanada-napari.git#48b7a7fc9c9f2c9b61395d4e1aa27b81dc52c5cd
       - pypi: https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/c1/ea/53f2148663b321f21b5a606bd5f191517cf40b7072c0497d3c92c4a13b1e/executing-2.2.1-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/df/54/ece5a26fd0e348b742917ef7041a64aea0d020ced4db824446e89b5733ca/fair_metadata_integration-0.13.0-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/2e/f5/6ee08362239d7c8432ce83c2aab271e39a124a8aa636a76053dcf13f48e4/fair_metadata_integration-0.14.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/49/82/2755c7c982086f00d4dab85bc120ec35045a9fc2191893a6ce79afe94443/fastjsonschema-2.22.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/8e/a3/9bc26acff301fe1aaea1cc3d82a1d57e0a34df3e1cadbfa91ac2dbcdde5c/filelock-4.2.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/27/cd/c883e1a7c447479d6e13985565080e3fea88ab5a107c21684c813dba1875/flexcache-0.3-py3-none-any.whl
@@ -1199,10 +1199,10 @@ packages:
   - littleutils ; extra == 'tests'
   - rich ; python_full_version >= '3.11' and extra == 'tests'
   requires_python: '>=3.8'
-- pypi: https://files.pythonhosted.org/packages/df/54/ece5a26fd0e348b742917ef7041a64aea0d020ced4db824446e89b5733ca/fair_metadata_integration-0.13.0-py3-none-any.whl
+- pypi: https://files.pythonhosted.org/packages/2e/f5/6ee08362239d7c8432ce83c2aab271e39a124a8aa636a76053dcf13f48e4/fair_metadata_integration-0.14.0-py3-none-any.whl
   name: fair-metadata-integration
-  version: 0.13.0
-  sha256: bfbe35145356e4e649f71ebe665d972ffc23c5e1055b2d6f1f729d6337233771
+  version: 0.14.0
+  sha256: c0ff3df406cd914add03bebbd5ac193a405188214b4f76ab6ee21ed519c49406
   requires_dist:
   - pyyaml>=6.0
   - rocrate>=0.17.0
