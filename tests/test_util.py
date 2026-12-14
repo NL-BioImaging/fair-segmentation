@@ -1,3 +1,5 @@
+import os
+
 from fair_segmentation.util import folder_outputs, output_folders
 
 
@@ -26,39 +28,27 @@ def test_folder_outputs(tmp_path):
 
     assert outputs == [str(crate / 'empanada_seg_2d_measurements.csv'), str(tiles)]
 
-
-def test_crate_folder_not_written_yet(tmp_path):
-    assert folder_outputs([tmp_path / 'output'], tmp_path / 'output') == []
-
-
-def test_only_what_was_written_since_the_last_run(tmp_path):
-    """What an earlier run left in the folders (its crate, its store, the record file it copied in, an input saved
-    next to it) is not an output of this run; what the widgets wrote since is."""
-    import os
-    crate = tmp_path / 'output'
-    store = crate / 'earlier.ome.zarr' / 'labels' / 'mito'
-    store.mkdir(parents=True)
-    (store / 'zarr.json').write_text('{}')
-    for name in ('ro-crate-metadata.json', 'fame.json', 'input.tif', 'earlier_measurements.csv'):
+    # since the last run: what was there before (the crate's files, a store, a copied record file, an input saved
+    # next to it, earlier measurements, a folder untouched since) is not this run's; what was written since is
+    for name in ('fame.json', 'input.tif'):
         (crate / name).write_text('x')
-    tiles = tmp_path / 'tiles'
-    (tiles / 'old').mkdir(parents=True)
+    (tiles / 'old').mkdir()
     (tiles / 'old' / 'tile.tif').write_text('x')
     untouched = tmp_path / 'untouched'
     untouched.mkdir()
     (untouched / 'tile.tif').write_text('x')
     for root, folders, files in os.walk(tmp_path):
-        for name in folders + files:
+        for name in folders + files + ['.']:
             os.utime(os.path.join(root, name), (1000, 1000))
-    for folder in (crate, tiles, untouched):
-        os.utime(folder, (1000, 1000))
-
-    # written by this run's widgets: a new file in the crate's folder, and one in an old subfolder of another folder
     (crate / 'mito_measurements.csv').write_text('x')
     (tiles / 'old' / 'tile2.tif').write_text('x')
-    for path in (crate / 'mito_measurements.csv', tiles / 'old' / 'tile2.tif'):
+    for path in (crate / 'mito_measurements.csv', tiles / 'old' / 'tile2.tif', tiles / 'old'):
         os.utime(path, (3000, 3000))
 
-    outputs = folder_outputs([crate, tiles, untouched], crate, since=2000)
+    assert folder_outputs([crate, tiles, untouched], crate, since=2000) == [str(crate / 'mito_measurements.csv'),
+                                                                            str(tiles)]
 
-    assert outputs == [str(crate / 'mito_measurements.csv'), str(tiles)]
+
+def test_crate_folder_not_written_yet(tmp_path):
+    assert folder_outputs([tmp_path / 'output'], tmp_path / 'output') == []
+
