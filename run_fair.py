@@ -1,5 +1,5 @@
-from fair_metadata_integration import (PARAMETERS_FILE_NAME, WORKFLOW_CONFIG_NAME, bilayers_format, create_ro_crate,
-                                       write_bilayers_config, write_parameters)
+from fair_metadata_integration import WORKFLOW_CONFIG_NAME, bilayers_format, create_ro_crate, write_bilayers_config, \
+    write_parameters
 from imaging_metadata_converter import convert_metadata
 from magicgui.widgets import TextEdit, LineEdit, FileEdit, ComboBox, CheckBox, SpinBox, FloatSpinBox
 import napari
@@ -7,6 +7,7 @@ import os.path
 from qtpy.QtWidgets import QAction, QWidget, QScrollArea
 import re
 import sys
+import time
 
 from fair_segmentation.ome_zarr_output import class_info_from_params, write_ome_zarr
 from fair_segmentation.util import folder_outputs, get_filetitle, output_folders, validate_filename
@@ -17,12 +18,12 @@ DEFAULT_OUTPUT_DIR = 'output'
 # the layers the 2D widget adds its result to, when not 'Output to layer'
 SLICE_RESULT_LAYER = 'empanada_seg_2d'
 BATCH_RESULT_SUFFIX = '_batch_segs'
-# the crate's own files, which are not outputs of the run
-CRATE_FILES = ('ro-crate-metadata.json', 'ro-crate-preview.html', 'ro-crate-preview_files', 'README.md',
-               WORKFLOW_CONFIG_NAME, PARAMETERS_FILE_NAME)
+# when the session started, then when the last run was packaged: what the widgets wrote since is the run's output
+last_packaged = time.time()
 
 
 def fair_output_function():
+    global last_packaged
     widget_params = {name: extract_params(widget)
                      for name, widget in viewer.window.dock_widgets.items()}
     # what the run did, returned to the caller: the widget values and what was written
@@ -34,6 +35,10 @@ def fair_output_function():
     folders = output_folders(widget_params)
     output_dir = find_output_dir(widget_params, folders)
     print('output dir:', output_dir)
+    # the widgets' output folders: what was written in them since the last run, before anything is packaged; in
+    # the crate's own folder (e.g. the measurements) by itself, any other folder as a whole, which the crate
+    # references
+    written = folder_outputs(folders, output_dir, since=last_packaged)
 
     inference_params = {}
     widget_key, widget = find_widget(viewer.window.dock_widgets, ['2D Inference', '3D Inference'])
@@ -75,6 +80,7 @@ def fair_output_function():
 
     if not input_path:
         print('input image was not read from a file; no RO-Crate written')
+        last_packaged = time.time()
         return params
 
     config = bilayers_config(widget_key, inference_params,
@@ -88,15 +94,13 @@ def fair_output_function():
     # are the run's data, not values
     parameters_path = write_parameters(output_dir, run_values(widget_params))
     output_paths = [os.path.join(store_path, 'labels', validate_filename(layer.name)) for layer in label_layers]
-    # the widgets' output folders: what is in the crate's folder (e.g. the measurements), and every other folder
-    # as a whole, which the crate references
-    output_paths += folder_outputs(folders, output_dir,
-                                   exclude=[store_path] + [os.path.join(output_dir, name) for name in CRATE_FILES])
+    output_paths += written
     create_ro_crate(output_dir, config_path, [input_path], output_paths=output_paths,
                     parameters=parameters_path,
                     run_name=f'{widget_key} of {os.path.basename(input_path)}',
                     software=software())
     print('packaged:', output_dir)
+    last_packaged = time.time()
 
     params['output_ro_crate'] = output_dir
     return params

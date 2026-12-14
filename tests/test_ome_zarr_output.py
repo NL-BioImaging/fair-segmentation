@@ -178,6 +178,20 @@ class TestWriteOmeZarr:
                   for ref in as_list(root['variableMeasured'])}
         assert counts == {'lipid objects': 1, 'mito objects': 2}
 
+    def test_record_file_next_to_the_source_is_packaged(self, tmp_path, image):
+        """A fame.json next to the source image is packaged in the store's crate as it is, about the store."""
+        source = tmp_path / 'data' / 'segmented.tif'
+        source.parent.mkdir()
+        source.write_bytes(b'II*\x00')
+        record = '{"url": "https://seek.famenl.org/assays/46"}'
+        (source.parent / 'fame.json').write_text(record)
+        store = write_ome_zarr(tmp_path / 'segmented.ome.zarr', image_layer(image),
+                               [layer(label_volume(), 'mito-prediction')], source_paths=[str(source)])
+        assert (Path(store) / 'fame.json').read_text() == record
+        graph = json.loads((Path(store) / 'ro-crate-metadata.json').read_text())['@graph']
+        entity = next(entity for entity in graph if entity['@id'] == 'fame.json')
+        assert entity['about'] == {'@id': './'}
+
     def test_store_without_acquisition_metadata_still_has_a_crate(self, tmp_path):
         store = write_ome_zarr(tmp_path / 'bare.ome.zarr',
                                image_layer(np.zeros((256, 256), dtype=np.uint8), ('Y', 'X')))

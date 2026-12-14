@@ -1211,7 +1211,7 @@ packages:
 - pypi: ./
   name: fair-segmentation
   version: 0.1.0
-  sha256: 88d269f85994511e3d4a63a98dd5e59896cf86c67f2991d394ab0e2a75416702
+  sha256: 3d80d96081d4b0074943b729d49679515b77eae6e177546b46da57235853b34a
   requires_dist:
   - numpy>=1.26.4
   - matplotlib
@@ -1221,7 +1221,7 @@ packages:
   - tifffile
   - scikit-image
   - imaging-metadata-converter[model]>=2.1.4
-  - fair-metadata-integration>=0.13.0
+  - fair-metadata-integration>=0.15.0
   - napari[all]>=0.6.0 ; extra == 'napari'
   - empanada-napari @ git+https://github.com/ccp-volume-em/empanada-napari.git ; extra == 'napari'
   - napari-meta-tiff>=0.2.3 ; extra == 'napari'
