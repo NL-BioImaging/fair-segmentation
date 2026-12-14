@@ -80,8 +80,9 @@ python run_fair.py
 Segment the image with the empanada-napari inference widget, then choose *Plugins > Package output*. The output is
 written to the folder set as `save_dir` on the *Measure Labels* widget, else to the first folder set on another widget
 to write to (a value named like `save_dir`, `save_directory`, `export_path` or `output_dir`), or to `output/`
-otherwise. Those folders are outputs of the run too: what is in the output folder (e.g. *Measure Labels*' measurements CSV)
-is part of the crate, and any other folder is referenced by the crate as a whole.
+otherwise. What the widgets wrote in those folders since the session started or the last run was packaged are outputs
+of the run too: in the output folder (e.g. *Measure Labels*' measurements CSV) by itself, any other folder as a whole,
+which the crate references. What was there before, such as an earlier run's files, is not.
 
 To link the output to the record of the data in [FAME](https://seek.famenl.org/) (or another FAIRDOM SEEK), put
 the record next to the source image as `fame.json` before packaging, e.g. with FMI's

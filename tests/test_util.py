@@ -1,3 +1,5 @@
+import os
+
 from fair_segmentation.util import folder_outputs, output_folders
 
 
@@ -26,6 +28,27 @@ def test_folder_outputs(tmp_path):
 
     assert outputs == [str(crate / 'empanada_seg_2d_measurements.csv'), str(tiles)]
 
+    # since the last run: what was there before (the crate's files, a store, a copied record file, an input saved
+    # next to it, earlier measurements, a folder untouched since) is not this run's; what was written since is
+    for name in ('fame.json', 'input.tif'):
+        (crate / name).write_text('x')
+    (tiles / 'old').mkdir()
+    (tiles / 'old' / 'tile.tif').write_text('x')
+    untouched = tmp_path / 'untouched'
+    untouched.mkdir()
+    (untouched / 'tile.tif').write_text('x')
+    for root, folders, files in os.walk(tmp_path):
+        for name in folders + files + ['.']:
+            os.utime(os.path.join(root, name), (1000, 1000))
+    (crate / 'mito_measurements.csv').write_text('x')
+    (tiles / 'old' / 'tile2.tif').write_text('x')
+    for path in (crate / 'mito_measurements.csv', tiles / 'old' / 'tile2.tif', tiles / 'old'):
+        os.utime(path, (3000, 3000))
+
+    assert folder_outputs([crate, tiles, untouched], crate, since=2000) == [str(crate / 'mito_measurements.csv'),
+                                                                            str(tiles)]
+
 
 def test_crate_folder_not_written_yet(tmp_path):
     assert folder_outputs([tmp_path / 'output'], tmp_path / 'output') == []
+

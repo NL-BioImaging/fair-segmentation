@@ -16,7 +16,7 @@ dependencies = [
     "tifffile",
     "scikit-image",
     "imaging-metadata-converter[model]>=2.1.4",
-    "fair-metadata-integration>=0.13.0",
+    "fair-metadata-integration>=0.15.0",
 ]
 
 [project.optional-dependencies]

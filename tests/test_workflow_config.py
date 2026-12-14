@@ -140,6 +140,9 @@ class TestRoCrate:
         input_image = tmp_path / 'data' / 'run.tif'
         input_image.parent.mkdir()
         input_image.write_bytes(b'II*\x00')
+        # the FAME record the data belongs to, next to the input
+        record = '{"url": "https://seek.famenl.org/assays/46"}'
+        (input_image.parent / 'fame.json').write_text(record)
         config_path = write_bilayers_config(output_dir / 'config.yaml', config)
 
         with warnings.catch_warnings():
@@ -160,7 +163,9 @@ class TestRoCrate:
         assert run['name'] == '3D inference of run.tif'
         workflow = next(entity for entity in graph if entity['@id'] == 'config.yaml')
         assert workflow['isPartOf'] == {'@id': parameters.SOFTWARE['url']}
-
+        # the record file is packaged as it is, about the crate
+        assert (output_dir / 'fame.json').read_text() == record
+        assert next(entity for entity in graph if entity['@id'] == 'fame.json')['about'] == {'@id': './'}
 
 class TestImageTag:
     def test_tag_from_environment(self, monkeypatch):

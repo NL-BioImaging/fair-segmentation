@@ -257,10 +257,14 @@ def output_folders(widget_params):
     return folders
 
 
-def folder_outputs(folders, crate_folder, exclude=()):
+def folder_outputs(folders, crate_folder, exclude=(), since=None):
     """The outputs in the widgets' output *folders*: each existing folder as a whole, except the crate's own folder
-    *crate_folder*, of which everything in it is, except the paths in *exclude* (e.g. the crate's own files). A
-    folder holding the crate's folder (e.g. a widget's default, the working folder) is not an output."""
+    *crate_folder*, of which everything in it is, except the paths in *exclude*. A folder holding the crate's folder
+    (e.g. a widget's default, the working folder) is not an output.
+
+    With *since* (a time, as time.time() gives it), only what was written since then is (see :func:`written_since`):
+    what an earlier run or anything else left in a folder (its crate's files, its store, a copied record file, the
+    input image when saved next to it) is not an output of this run."""
     crate_folder = os.path.abspath(crate_folder)
     excluded = {os.path.abspath(path) for path in exclude}
     outputs = []
@@ -273,5 +277,21 @@ def folder_outputs(folders, crate_folder, exclude=()):
             paths = [os.path.join(folder, name) for name in sorted(os.listdir(folder))]
         else:
             paths = []
-        outputs += [path for path in paths if path not in excluded and path not in outputs]
+        outputs += [path for path in paths if path not in excluded and path not in outputs
+                    and (since is None or written_since(path, since))]
     return outputs
+
+
+def written_since(path, since):
+    """Whether the file *path* was modified at or after the time *since*, or the folder *path* has such a file or
+    folder (a folder's own time changes when something is added to it or removed). Times are the file system's, so
+    this assumes its clock is the computer's (as on a local disk)."""
+    if not os.path.isdir(path):
+        return os.path.getmtime(path) >= since
+    for root, _, files in os.walk(path):
+        if os.path.getmtime(root) >= since:
+            return True
+        for name in files:
+            if os.path.getmtime(os.path.join(root, name)) >= since:
+                return True
+    return False
