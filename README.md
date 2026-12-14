@@ -87,7 +87,8 @@ which the crate references. What was there before, such as an earlier run's file
 To link the output to the record of the data in [FAME](https://seek.famenl.org/) (or another FAIRDOM SEEK), put
 the record next to the source image as `fame.json` before packaging, e.g. with FMI's
 `fmi record https://seek.famenl.org/assays/46 <folder of the image>`. It is packaged in the run's crate and the
-store's crate as it is, so each says which record it belongs to.
+store's crate as it is, so each says which record it belongs to. When the study is packaged with FMI (0.16 or later),
+the run's crate and the store in it are each made part of that assay's record (`isPartOf`).
 
 ### Output
 

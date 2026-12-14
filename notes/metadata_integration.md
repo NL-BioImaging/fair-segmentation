@@ -38,6 +38,9 @@ RO-Crate packaging, with fair-metadata-integration (>= 0.15.0)
   the crate (localPath).
 - A fame.json next to the source image (the FAME record of the data) is
   packaged in both crates as it is.
+- Packaging the study (FMI >= 0.16, create_ro_crate with an investigation)
+  stamps the run's crate and the store nested in it isPartOf the assay's
+  SEEK record; the run's crate itself is unchanged until then.
 - OME-Zarr stores conform to the OME-NGFF version they state (conformsTo
   https://ngff.openmicroscopy.org/0.5/), in both crates.
 
