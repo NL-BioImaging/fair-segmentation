@@ -12,6 +12,8 @@ Based on [empanada-napari](https://github.com/volume-em/empanada-napari) napari 
   imaging model and stored inside the OME-Zarr.
 - **Provenance:** RO-Crates record the input image, the instrument, the software and its version, the number of
   objects in each class, and the outputs.
+- **Linked to its FAME record:** a `fame.json` next to the source image is packaged in both crates, so the output
+  says which ISA record (e.g. in FAME) it belongs to.
 - **Reproducibility:** the run is captured as a Bilayers workflow config, along with the exact parameter values of
   every widget.
 - **Browser-accessible container:** napari with empanada runs headless in Docker and opens in a web browser, and the
@@ -81,6 +83,11 @@ to write to (a value named like `save_dir`, `save_directory`, `export_path` or `
 otherwise. Those folders are outputs of the run too: what is in the output folder (e.g. *Measure Labels*' measurements CSV)
 is part of the crate, and any other folder is referenced by the crate as a whole.
 
+To link the output to the record of the data in [FAME](https://seek.famenl.org/) (or another FAIRDOM SEEK), put
+the record next to the source image as `fame.json` before packaging, e.g. with FMI's
+`fmi record https://seek.famenl.org/assays/46 <folder of the image>`. It is packaged in the run's crate and the
+store's crate as it is, so each says which record it belongs to.
+
 ### Output
 
 The output folder is an RO-Crate describing the run, written with
@@ -90,12 +97,15 @@ The output folder is an RO-Crate describing the run, written with
 output/
 ├── <image>.ome.zarr/              the image and its segmentation (OME-Zarr 0.5)
 │   ├── acquisition-metadata.yaml  the acquisition metadata, on the imaging metadata model
+│   ├── fame.json                  the FAME record of the data, when one was next to the source image
 │   ├── ro-crate-metadata.json     the store's own RO-Crate
 │   ├── ro-crate-preview.html      a human-readable view of it, with a summary of the store
 │   └── labels/<label name>/       a label image per segmentation, with the class of every label value
 ├── <layer>_measurements.csv       the measurements, when exported by Measure Labels
 ├── config.yaml                    the run as a Bilayers workflow
+├── fame.json                      the FAME record of the data, when one was next to the source image
 ├── parameters.yaml                the values the run gave each widget
+├── README.md                      what the crate is, from its name and description
 ├── ro-crate-metadata.json         the run's Workflow Run Crate
 └── ro-crate-preview.html          a human-readable view of the crate
 ```
@@ -114,8 +124,8 @@ output/
 - **`parameters.yaml`** (`write_parameters`) holds the values of every widget, under the same sections, so every
   value is at its entry of `config.yaml`.
 - **The run's crate** (`create_ro_crate`) names `config.yaml` as the workflow, part of fair-segmentation (with its
-  version), the input image (referenced where it is, not copied) as its input, the label images in the store as its
-  outputs, and `parameters.yaml` as the run's parameter values.
+  version), the input image (referenced where it is, by its path relative to the crate, not copied) as its input,
+  the label images in the store as its outputs, and `parameters.yaml` as the run's parameter values.
 
 When an output `.ome.zarr` is opened in napari afterwards (with
 [napari-ome-zarr](https://github.com/ome/napari-ome-zarr)), the label layers are added hidden, as napari-ome-zarr

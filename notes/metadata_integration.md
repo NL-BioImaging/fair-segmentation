@@ -14,21 +14,30 @@ Workflow:
   - Create RO-Crate of all output, also pointing to input
   - Import & use fair-metadata-integration (FMI) for creating RO-Crate
 
-RO-Crate packaging, with fair-metadata-integration (>= 0.12.0)
+RO-Crate packaging, with fair-metadata-integration (>= 0.15.0)
 - Everything generic lives in FMI; fair-segmentation keeps what is specific to
   napari, empanada and its container:
   - FMI: create_ro_crate (the run's crate), create_zarr_ro_crate (the store's
-    crate), bilayers_config / image_entry / display_entry / bilayers_format /
-    write_bilayers_config (the generated Bilayers config), write_parameters,
-    write_yaml, plain_value, WORKFLOW_CONFIG_NAME, PARAMETERS_FILE_NAME.
-  - fair-segmentation: reading the widgets (run_fair), leaving out the layers
+    crate, with its sources, acquisition metadata, derivation and
+    measurements), bilayers_config / image_entry / display_entry /
+    bilayers_format / write_bilayers_config (the generated Bilayers config),
+    write_parameters, write_yaml, WORKFLOW_CONFIG_NAME, PARAMETERS_FILE_NAME;
+    and in each crate the record file next to the inputs (fame.json), the
+    README and the preview.
+  - fair-segmentation: reading the widgets (run_fair), their output folders and
+    what was written in them since the last run (util.output_folders,
+    folder_outputs, run_fair.find_output_dir), leaving out the layers
     (workflow_config.is_layer), the empanada input/output entries, citation,
     Docker image and command (workflow_config.bilayers_config, parameters), the
-    container tag (workflow_config.image_tag), and the imaging model schema the
+    container tag (workflow_config.image_tag), the objects per class
+    (ome_zarr_output.count_measurements), and the imaging model schema the
     acquisition metadata conforms to (ome_zarr_output.model_schema).
 - The output folder is the run's crate; the store, config.yaml and
   parameters.yaml are written straight into it, so the crate does not copy
-  them. The input image is referenced by its file URI.
+  them. The input image is referenced by a local id with its path relative to
+  the crate (localPath).
+- A fame.json next to the source image (the FAME record of the data) is
+  packaged in both crates as it is.
 - OME-Zarr stores conform to the OME-NGFF version they state (conformsTo
   https://ngff.openmicroscopy.org/0.5/), in both crates.
 

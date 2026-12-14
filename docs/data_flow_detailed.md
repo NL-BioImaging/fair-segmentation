@@ -6,7 +6,7 @@ flowchart TD
     %% The arrow order keeps the lines from crossing (one crossing remains,
     %% made by the structure) in mermaid-cli 12.2.0, which the docs
     %% workflow renders with: moving an arrow changes the layout.
-    SRC[("<i class='fa fa-microscope fa-2x'></i><br/>Source TIFF<br/>pixels + vendor metadata")]
+    SRC[("<i class='fa fa-microscope fa-2x'></i><br/>Source TIFF<br/>pixels + vendor metadata<br/>(a fame.json next to it: its FAME record)")]
 
     subgraph READER["`**napari-meta-tiff reader**`"]
         TF["tifffile<br/>read best series"]
@@ -61,12 +61,13 @@ flowchart TD
             ZIMG["multiscale image"]
             ZLBL["labels/label name/<br/>image-label + class properties"]
             ZACQ["acquisition-metadata.yaml"]
-            ZRC["ro-crate-metadata.json<br/>the store's crate"]
+            ZRC["ro-crate-metadata.json<br/>the store's crate, its preview,<br/>fame.json (the record)"]
         end
+        CSV["measurements CSV<br/>(Measure Labels)"]
         CFG["config.yaml<br/>Bilayers workflow"]
         PAR["parameters.yaml"]
         RRC["ro-crate-metadata.json<br/>the run's crate"]
-        PRV["ro-crate-preview.html"]
+        PRV["ro-crate-preview.html, README.md,<br/>fame.json (the record)"]
     end
 
     WI --> ZIMG
@@ -83,7 +84,7 @@ flowchart TD
     WAC -- "acquisition<br/>metadata" --> WY
     ZLBL -. "outputs of<br/>the run's crate" .-> RRC
     WCFG -- "Bilayers config" --> BC
-    SRC -. "input of the run's crate,<br/>by file URI (not copied)" .-> RRC
+    SRC -. "input of the run's crate,<br/>by relative path (not copied)" .-> RRC
     WL --> ZLBL
     LBL -- "labels" --> WOZ
     CNT -- "measurements" --> WAC
@@ -131,7 +132,7 @@ flowchart TD
     classDef napari fill:#ffffff,stroke:#5a4c6e,stroke-width:2px,color:#3b2f4a
     classDef other fill:#ffffff,stroke:#90a4ae,color:#37474f
 
-    class SRC,ZIMG,ZLBL,ZACQ,ZRC,CFG,PAR,RRC,PRV data
+    class SRC,ZIMG,ZLBL,ZACQ,ZRC,CFG,PAR,RRC,PRV,CSV data
     class INF,MODEL,MEAS empanada
     class RAW,CONV1,SPAT,PX,CONV2,WY,ZCR,BC,WP,RCR,ACT,CLS,WCFG,WOZ,LC,CNT,MS,WAC nlbi
     class TF,WI,WL other
